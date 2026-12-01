@@ -133,7 +133,7 @@ fbq('init','230704174608041');fbq('track','PageView');
 
 <!-- ===== Announce ===== -->
 <div class="announce">
-  PNI · Programa de Negocios Inteligentes — <a href="PNI.html">creá tus asistentes de IA en 4 semanas →</a>
+  PNI · Programa de Negocios Inteligentes — <a href="PNI.html">crea tus asistentes de IA en 4 semanas →</a>
 </div>
 
 <!-- ===== Nav ===== -->
@@ -165,13 +165,13 @@ fbq('init','230704174608041');fbq('track','PageView');
     <div class="res-head">
       <span class="eyebrow">Recursos</span>
       <h1 class="display">Recursos para poner la <em>IA</em> a trabajar en tu negocio.</h1>
-      <p class="lead measure">Guías paso a paso, plantillas, prompts y herramientas que uso con mis clientes. Buscá por nombre, herramienta o categoría —y llevátelo gratis.</p>
+      <p class="lead measure">Guías paso a paso, plantillas, prompts y herramientas que uso con mis clientes. Busca por nombre, herramienta o categoría —y llévatelo gratis.</p>
     </div>
 
     <!-- buscador -->
     <div class="res-search">
       <svg><use href="#i-search"></use></svg>
-      <input id="search" type="text" placeholder="Buscá guías, prompts, herramientas…" autocomplete="off" aria-label="Buscar recursos">
+      <input id="search" type="text" placeholder="Busca guías, prompts, herramientas…" autocomplete="off" aria-label="Buscar recursos">
     </div>
 
     <!-- filtros por tipo -->
@@ -200,7 +200,7 @@ fbq('init','230704174608041');fbq('track','PageView');
 
     <!-- contador -->
     <div class="res-count">
-      <span class="n"><b id="count">14</b> recursos</span>
+      <span class="n"><b id="count">22</b> recursos</span>
       <span class="hint">Acceso gratis · se suman nuevos cada semana</span>
     </div>
 
@@ -210,8 +210,8 @@ fbq('init','230704174608041');fbq('track','PageView');
     <!-- CTA -->
     <div class="res-cta">
       <div>
-        <h3>¿Querés ayuda para aplicarlo a tu negocio?</h3>
-        <p>Hacé el diagnóstico de 60 segundos y te muestro el camino que más te conviene.</p>
+        <h3>¿Quieres ayuda para aplicarlo a tu negocio?</h3>
+        <p>Haz el diagnóstico de 60 segundos y te muestro el camino que más te conviene.</p>
       </div>
       <a href="diagnostico.html" class="btn lav lg">Hacer mi diagnóstico <svg class="arr" width="16" height="16"><use href="#i-arrow"></use></svg></a>
     </div>
@@ -254,7 +254,7 @@ fbq('init','230704174608041');fbq('track','PageView');
         </ul>
       </div>
       <div>
-        <h5>Recibí ideas que aplican</h5>
+        <h5>Recibe ideas que aplican</h5>
         <p style="font-size:.9rem">Estrategia, sistemas e IA aplicada a tu negocio. Una vez por semana, sin relleno.</p>
         <form class="news" onsubmit="return false">
           <input type="email" placeholder="Tu email" aria-label="Tu email">
@@ -277,26 +277,34 @@ addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passi
 const toggle=document.getElementById('navToggle'),navlinks=document.getElementById('navlinks');
 toggle.addEventListener('click',()=>navlinks.classList.toggle('open'));
 
-// ===== Datos de recursos (reemplazá por los tuyos) =====
+// ===== Datos de recursos (reemplaza por los tuyos) =====
 const ICON = {
   "Guía":"t-guia", "Plantilla":"t-plantilla", "Prompts":"t-prompt",
   "Herramienta":"t-herramienta", "Video":"t-video"
 };
 const RESOURCES = [
+  { type:"Guía", level:"Principiante", title:"Artefactos: crea tu primera app con Claude", desc:"Sin programar. Qué es un artefacto, cómo pedirle a Claude una herramienta a medida para una tarea que repites cada semana y cómo compartirla con tu equipo.", tags:["artefactos", "apps", "sin código"], link:"recurso-artefactos-primera-app.html" },
+  { type:"Guía", level:"Principiante", title:"Tu panel de control: los números de tu negocio en un solo lugar", desc:"Ventas, clientes, gastos y pendientes en un tablero que Claude arma a partir de tus datos. Sin fórmulas, sin Excel complicado. Qué medir y cómo pedirlo.", tags:["panel", "números", "negocio"], link:"recurso-panel-de-control.html" },
+  { type:"Guía", level:"Principiante", title:"La memoria de Claude: que recuerde tu negocio", desc:"Deja de explicarle quién eres en cada chat. Cómo funciona la memoria, qué guarda, cómo revisarla y borrarla, y qué conviene contarle primero.", tags:["memoria", "contexto", "básico"], link:"recurso-memoria-claude.html" },
+  { type:"Guía", level:"Intermedio", title:"Tareas programadas: deja a Claude trabajando solo", desc:"Un resumen de tu bandeja cada mañana, un reporte cada lunes, un recordatorio de cobros cada viernes. Cómo programar tareas que Claude hace sin que se lo pidas.", tags:["tareas", "rutinas", "productividad"], link:"recurso-tareas-programadas.html" },
+  { type:"Guía", level:"Intermedio", title:"Investigación profunda: estudia tu mercado en minutos", desc:"Competencia, precios, tendencias o un proveedor nuevo. Cómo usar la investigación de Claude para tener un informe con fuentes en lugar de pasar la tarde buscando en Google.", tags:["investigación", "mercado", "competencia"], link:"recurso-investigacion-profunda.html" },
+  { type:"Prompts", level:"Principiante", title:"De reunión a tareas: que ninguna conversación se pierda", desc:"Convierte la transcripción o tus notas de una reunión en resumen, decisiones, pendientes con responsable y el correo de seguimiento. 5 prompts listos para copiar.", tags:["reuniones", "prompts", "seguimiento"], link:"recurso-reunion-a-tareas.html" },
+  { type:"Guía", level:"Principiante", title:"Empieza por una tarea: cómo elegir qué delegar a la IA primero", desc:"El error más común es querer cambiar todo el negocio de golpe. Un método simple para encontrar la primera tarea que conviene pasarle a la IA, con un prompt de diagnóstico.", tags:["empezar", "método", "estrategia"], link:"recurso-empieza-por-una-tarea.html" },
+  { type:"Guía", level:"Principiante", title:"Claude en el celular: trabaja en movimiento", desc:"Dictado por voz, fotos de documentos y conversaciones que continúas en la computadora. Cómo usar la app de Claude para resolver en el auto, en la fila o entre reuniones.", tags:["celular", "voz", "básico"], link:"recurso-claude-celular.html" },
   { type:"Guía", level:"Principiante", title:"Glosario de IA para no-técnicos", desc:"Conectores, Skills, Plugins, MCPs, Agentes, Artefactos, Memoria. Esta guía los explica en simple más un prompt para traducir cualquier término nuevo que te aparezca.", tags:["glosario","conceptos","básico"], link:"recurso-glosario-ia.html" },
   { type:"Guía", level:"Principiante", title:"¿Es seguro conectar tus herramientas a Claude?", desc:"La pregunta más frecuente respondida. 3 capas de protección, lo que Anthropic hace y no hace con tus datos, y un checklist de 5 pasos para configurarlo bien en 10 minutos.", tags:["privacidad","seguridad","conectores"], link:"recurso-claude-seguro.html" },
   { type:"Guía", level:"Principiante", title:"¿Qué es un archivo .md? El crash course para no-técnicos", desc:"Suena técnico, no lo es. Un .md es solo texto plano con 4 marcas simples que la IA lee perfecto. Incluímos la plantilla \"Cómo trabajo yo\" lista para usar.", tags:[".md","archivos","contexto"], link:"recurso-que-es-md.html" },
-  { type:"Guía", level:"Intermedio", title:"Claude Skills en 10 minutos: construí el tuyo", desc:"Un Skill es una instrucción que Claude carga solo cuando detectó la tarea. Sin código, sin API. Guía paso a paso para armar, instalar y afinar tu primer Skill en menos de 10 minutos.", tags:["skills","claude","automatización"], link:"recurso-claude-skills.html" },
+  { type:"Guía", level:"Intermedio", title:"Claude Skills en 10 minutos: construye el tuyo", desc:"Un Skill es una instrucción que Claude carga solo cuando detectó la tarea. Sin código, sin API. Guía paso a paso para armar, instalar y afinar tu primer Skill en menos de 10 minutos.", tags:["skills","claude","automatización"], link:"recurso-claude-skills.html" },
   { type:"Prompts", level:"Principiante", title:"2 prompts para ser 10x más productivo", desc:"Uno encuentra tu meta más importante. El otro audita tu semana y te dice exactamente dónde estás perdiendo tiempo en trabajo que parece productivo pero no mueve nada.", tags:["productividad","prompts","estrategia"], link:"recurso-auditoria-productividad.html" },
-  { type:"Guía", level:"Principiante", title:"Conectá Gmail a Claude: delegá tu bandeja", desc:"Claude puede leer tu inbox en tiempo real — no copiás y pegás, él va y busca. 3 pasos para configurarlo y 5 prompts para usar desde el primer día.", tags:["gmail","conectores","productividad"], link:"recurso-conectar-gmail-claude.html" },
-  { type:"Guía", level:"Principiante", title:"Los 4 Claudes: para qué sirve cada uno", desc:"Una sola suscripción, cuatro herramientas distintas. Chat, Cowork, Code y Design — aprendé cuál usar para cada tarea y dejá de usar solo el 25% de lo que pagás.", tags:["claude","básico","herramientas"], link:"recurso-4-claudes.html" },
+  { type:"Guía", level:"Principiante", title:"Conecta Gmail a Claude: delega tu bandeja", desc:"Claude puede leer tu inbox en tiempo real — no copias y pegas, él va y busca. 3 pasos para configurarlo y 5 prompts para usar desde el primer día.", tags:["gmail","conectores","productividad"], link:"recurso-conectar-gmail-claude.html" },
+  { type:"Guía", level:"Principiante", title:"Los 4 Claudes: para qué sirve cada uno", desc:"Una sola suscripción, cuatro herramientas distintas. Chat, Cowork, Code y Design — aprende cuál usar para cada tarea y deja de usar solo el 25% de lo que pagas.", tags:["claude","básico","herramientas"], link:"recurso-4-claudes.html" },
   { type:"Guía", level:"Principiante", title:"Claude para tu negocio: por dónde empezar", desc:"Tu hoja de ruta: qué aprender primero y en qué orden según tu perfil. El mejor lugar para arrancar.", tags:["empezar","ruta","básico"], link:"recurso-empezar-negocio.html" },
-  { type:"Guía", level:"Intermedio", title:"Conectá Claude a tus herramientas", desc:"Qué son los conectores, cómo activarlos y 3 formas de usarlos hoy para que Claude trabaje con tu info real.", tags:["claude","conectores","productividad"], link:"recurso-conectores-claude.html" },
+  { type:"Guía", level:"Intermedio", title:"Conecta Claude a tus herramientas", desc:"Qué son los conectores, cómo activarlos y 3 formas de usarlos hoy para que Claude trabaje con tu info real.", tags:["claude","conectores","productividad"], link:"recurso-conectores-claude.html" },
   { type:"Guía", level:"Principiante", title:"Los modos de Claude: cuál usar para qué", desc:"Modelos, pensamiento extendido, proyectos, artefactos, estilos y búsqueda. Una guía simple para sacarle el jugo.", tags:["claude","modos","básico"], link:"recurso-modos-claude.html" },
-  { type:"Guía", level:"Principiante", title:"¿Qué es un Skill? (y cómo armar el tuyo)", desc:"Una capacidad que le enseñás a la IA una vez y reutiliza siempre. Qué es, para qué sirve y cómo crear el primero.", tags:["skills","básico","productividad"], link:"recurso-que-es-un-skill.html" },
+  { type:"Guía", level:"Principiante", title:"¿Qué es un Skill? (y cómo armar el tuyo)", desc:"Una capacidad que le enseñas a la IA una vez y reutiliza siempre. Qué es, para qué sirve y cómo crear el primero.", tags:["skills","básico","productividad"], link:"recurso-que-es-un-skill.html" },
   { type:"Guía", level:"Principiante", title:"Cómo armar tu Proyecto en Claude", desc:"El lugar donde todo se integra: instrucciones, archivos y contexto en un solo espacio. Cómo crear el tuyo paso a paso.", tags:["proyectos","contexto","básico"], link:"recurso-proyectos-claude.html" },
   { type:"Guía", level:"Intermedio", title:"Cómo ahorrar tokens (y elegir el modelo)", desc:"Qué son los tokens, por qué cuestan, cuándo usar Opus, Sonnet o Haiku y 7 trucos para gastar menos sin perder calidad.", tags:["tokens","modelos","ahorro"], link:"recurso-ahorrar-tokens.html" },
-  { type:"Guía", level:"Principiante", title:"El orden con el que le hablás a Claude", desc:"Un método simple —rol, contexto, tarea, formato y ejemplo— para que la IA te entienda a la primera.", tags:["prompts","estructura","básico"], link:"recurso-estructura-claude.html" },
+  { type:"Guía", level:"Principiante", title:"El orden con el que le hablas a Claude", desc:"Un método simple —rol, contexto, tarea, formato y ejemplo— para que la IA te entienda a la primera.", tags:["prompts","estructura","básico"], link:"recurso-estructura-claude.html" },
 ];
 
 // ===== Estado y render =====
@@ -320,7 +328,7 @@ function render(){
   const list = RESOURCES.filter(matches);
   countEl.textContent = list.length;
   if(!list.length){
-    grid.innerHTML = '<div class="res-empty"><h3>Sin resultados</h3><p>Probá con otra palabra o quitá un filtro.</p></div>';
+    grid.innerHTML = '<div class="res-empty"><h3>Sin resultados</h3><p>Prueba con otra palabra o quita un filtro.</p></div>';
     return;
   }
   grid.innerHTML = list.map(r => {
