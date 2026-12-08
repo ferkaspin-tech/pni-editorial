@@ -298,3 +298,7 @@ footer ul a:hover{color:#fff}
 @media (max-width:420px){
   body{font-size:16px}
 }
+
+/* nav con 5 links */
+.nav-links{gap:1.5rem}
+.nav-links a{white-space:nowrap}
