@@ -95,6 +95,7 @@ fbq('init','230704174608041');fbq('track','PageView');
 .ins-fig small{font-family:var(--sans);font-size:.85rem;color:var(--muted);font-weight:500}
 .ins-case p:last-child{font-size:.92rem;color:var(--muted);margin:0}
 .ins-fer{display:grid;grid-template-columns:.7fr 1.1fr;gap:56px;align-items:center}
+.ins-fer .photo{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:3/4;border-radius:18px;box-shadow:var(--shadow)}
 .ins-uses{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 28px}
 .ins-uses li{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid var(--line);min-width:0}
 .ins-uses b{color:var(--ink);font-size:1rem}
@@ -421,7 +422,7 @@ placeholder="Foto de Fer Kaspin"></image-slot>
 <section id="fer">
 <div class="wrap ins-fer">
 <div class="reveal">
-<image-slot id="fer-photo" src="../fer-portrait.jpg" class="photo" shape="rounded" radius="18" placeholder="Retrato de Fer Kaspin"></image-slot>
+<image-slot id="fer-photo" src="../fer-portrait.jpg?v=2" class="photo" shape="rounded" radius="18" placeholder="Retrato de Fer Kaspin"></image-slot>
 </div>
 <div class="reveal">
 <span class="eyebrow">Quién acompaña</span>
