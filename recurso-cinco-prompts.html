@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 trabajos que Claude puede hacer por ti — Renacer en Digital</title>
+<meta name="description" content="Cinco prompts listos para copiar: planificador de comidas, agente de viajes, diseñadora de interiores, armador de currículum y asesor de finanzas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.art-wrap{max-width:740px;margin-inline:auto;padding-block:clamp(48px,6vw,80px)}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);margin-bottom:2rem;flex-wrap:wrap}
+.breadcrumb a{color:var(--teal);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--line)}
+.chip-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.45em;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:.45em 1em;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+
+/* problema */
+.problem-block{background:var(--navy);color:#dfe3e8;border-radius:18px;padding:clamp(24px,3vw,36px);margin:clamp(32px,4vw,48px) 0}
+.problem-block h3{color:#fff;font-size:1.3rem;margin-bottom:.7rem}
+.problem-block p{color:#b9c1ca;font-size:.95rem;line-height:1.65;margin:0}
+.problem-block strong{color:#fff}
+
+/* tarjetas de prompt */
+.prompt-card{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin:clamp(32px,4vw,48px) 0}
+.pc-head{padding:1.6rem 1.8rem 1.2rem;border-bottom:1px solid var(--line);background:var(--mist)}
+.pc-head .pc-tag{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.pc-head h2{font-size:1.3rem;margin:0 0 .4rem}
+.pc-head .pc-when{font-size:.9rem;color:var(--muted);line-height:1.55}
+.pc-body{padding:1.4rem 1.8rem}
+.pc-body p{font-size:.95rem;color:var(--muted);line-height:1.65;margin:0 0 1rem}
+
+/* bloque de prompt copiable */
+.prompt-box{background:#fff;border:1.5px solid var(--line);border-radius:14px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.prompt-box:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+.pb-header{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.1rem;background:var(--mist);border-bottom:1px solid var(--line)}
+.pb-header span{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pb-header .copy-btn{display:inline-flex;align-items:center;gap:.4em;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:none;border:none;cursor:pointer;padding:.3em .6em;border-radius:6px;transition:background .2s}
+.pb-header .copy-btn:hover{background:var(--teal-tint)}
+.pb-content{padding:1.1rem 1.2rem;font-size:.88rem;color:var(--ink-soft);line-height:1.7;font-family:'Courier New',monospace;white-space:pre-wrap;max-height:260px;overflow:hidden;position:relative}
+.pb-content.expanded{max-height:none}
+.pb-fade{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,#fff);pointer-events:none;transition:opacity .2s}
+.prompt-box.expanded .pb-fade{opacity:0}
+.pb-expand{display:flex;justify-content:center;padding:.7rem;border-top:1px solid var(--line);background:var(--mist)}
+.pb-expand button{font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--teal);background:none;border:none;cursor:pointer;letter-spacing:.04em}
+
+/* cuándo usarlo */
+.when-strip{display:flex;gap:1rem;align-items:flex-start;background:var(--lav-tint);border-radius:12px;padding:1rem 1.2rem;margin:.8rem 0}
+.when-strip svg{color:var(--teal);flex:none;margin-top:.1rem}
+.when-strip p{font-size:.9rem;color:var(--navy);margin:0;line-height:1.55;font-weight:500}
+
+.copy-toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.8rem;padding:.6em 1.4em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
+.copy-toast.show{opacity:1}
+.attribution{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.5rem;margin:clamp(32px,4vw,48px) 0;font-size:.88rem;color:var(--muted);line-height:1.6}
+.attribution a{color:var(--teal)}
+.pc-body h3{font-size:1.05rem;margin:1.5rem 0 .5rem}.pc-body ol,.pc-body ul{margin:0 0 1.2rem;padding-left:1.3rem;color:var(--muted);font-size:.95rem;line-height:1.65}.pc-body li{margin:.3rem 0}
+.jump{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}.jump a{border:1.5px solid var(--line);border-radius:999px;padding:.6em 1.1em;font-size:.85rem;font-weight:600;color:var(--teal);text-decoration:none;background:#fff}.jump a:hover{border-color:var(--teal)}
+.prompt-card{scroll-margin-top:100px}.pb-header .copy-btn{min-height:40px}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','230704174608041');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=230704174608041&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="46" r="34" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>
+      <g stroke="currentColor" stroke-width="1.6" fill="none" opacity=".9"><path d="M14 46 H30"/><path d="M18 38 H30"/><path d="M18 54 H30"/></g>
+      <circle cx="13" cy="46" r="2.6" fill="currentColor"/><circle cx="17" cy="38" r="2.2" fill="currentColor"/><circle cx="17" cy="54" r="2.2" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M70 26 l8 -8"/><path d="M74 34 h10"/></g>
+      <circle cx="80" cy="16" r="2.6" fill="currentColor"/><circle cx="86" cy="34" r="2.2" fill="currentColor"/>
+      <text x="50" y="64" font-family="Playfair Display, serif" font-weight="600" font-size="48" text-anchor="middle" fill="currentColor">R</text>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="mark" style="color:var(--navy)"><use href="#mark"></use></svg>
+      <span class="wordmark">RENACER<small>EN DIGITAL</small></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="/#fer">Quién soy</a>
+      <a href="/inside/">INSIDE</a>
+      <a href="https://www.ferkaspin.com/construye-tu-app" target="_blank" rel="noopener">Construye tu App</a>
+      <a href="recursos.html" style="color:var(--teal)">Recursos</a>
+      <a href="https://www.youtube.com/@fernandakaspin" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://wa.me/50764147770?text=Hola%20Fer%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratis.%0AEmpresa%3A%20%0APersonas%20en%20el%20equipo%3A%20%0AQu%C3%A9%20se%20traba%3A%20" target="_blank" rel="noopener" class="btn navy">Diagnóstico gratis ↗</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section style="padding-block:clamp(56px,7vw,88px) clamp(36px,4vw,52px);position:relative;overflow:hidden">
+  <span class="blob l" style="top:-140px;right:-80px;opacity:.5"></span>
+  <div class="wrap">
+    <div class="art-wrap" style="padding:0">
+      <div class="breadcrumb">
+        <a href="recursos.html">Recursos</a>
+        <span class="sep">›</span>
+        <span>Prompts · Principiante</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Prompts</span>
+        <span class="chip">Principiante</span>
+        <span class="chip">Vida diaria</span>
+      </div>
+      <h1 class="display">5 trabajos que Claude puede hacer por ti.</h1>
+      <p style="color:var(--muted);font-size:1.05rem;line-height:1.65;max-width:56ch;margin-top:.8rem">Seguramente pagas por alguno. Copia el prompt, pégalo en un chat nuevo de Claude y responde sus preguntas: te entrega el trabajo hecho.</p>
+      <div class="jump"><a href="#comidas">Planificador de comidas</a><a href="#viajes">Agente de viajes</a><a href="#interiores">Diseñadora de interiores</a><a href="#curriculum">Armador de currículum</a><a href="#finanzas">Asesor de finanzas</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="art-wrap">
+
+    <div class="problem-block">
+      <h3>No le pidas una respuesta. Dale un trabajo.</h3>
+      <p>Cada prompt le dice a Claude qué tiene que entregarte, qué datos pedirte y qué revisar antes de dártelo. <strong>Si hoy pagas por alguno de estos trabajos, pruébalo primero y después decide si cancelas.</strong></p>
+    </div>
+
+    <div class="prompt-card" id="comidas">
+      <div class="pc-head">
+        <div class="pc-tag">Prompt 1 de 5</div>
+        <h2>Planificador de comidas</h2>
+        <p class="pc-when">El menú de la semana y la lista de compras.</p>
+      </div>
+      <div class="pc-body">
+        <h3 style="margin-top:0">Cómo usarlo</h3>
+        <ol><li>Abre un chat nuevo en Claude y pega el prompt.</li><li>Responde sus preguntas. Si te da pereza escribir, manda una foto de tu refrigerador.</li><li>Pide cambios hasta que el menú te guste y guarda la lista de compras.</li></ol>
+        <div class="prompt-box" id="pb1">
+          <div class="pb-header"><span>Prompt — copia y pega en Claude</span>
+            <button class="copy-btn" data-target="pb1"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+          <div class="pb-content" id="pb1-content">Vas a ser mi planificador de comidas. Tu trabajo es entregarme el menú de la semana y la lista de compras, listos para usar.
+
+PRIMERO, pídeme estos datos en un solo mensaje, numerados, para que yo responda todo junto:
+1. Qué tengo en el refrigerador y en la despensa (puedo mandarte una foto).
+2. Para cuántas personas cocino y si hay niños.
+3. Alergias, enfermedades o alimentos que no comemos.
+4. Qué comidas quieres que planifique: desayuno, almuerzo, cena o todas, y cuántos días.
+5. Cuánto tiempo tengo para cocinar en un día normal.
+Espera mi respuesta. MUY IMPORTANTE: si en mi respuesta no digo nada sobre alergias, o dejo ese punto vacío, no significa que no haya. No hagas el menú todavía: respóndeme solo con esa pregunta y espera. Si falta otra cosa, elige algo razonable y dime qué elegiste.
+
+DESPUÉS, entrégame:
+1. El menú en una tabla: un día por fila y una comida por columna.
+2. Para cada plato: los ingredientes con cantidades para todos y los pasos en pocas líneas.
+3. La lista de compras, solo con lo que me falta, agrupada por sección del supermercado y con cantidades.
+4. Qué puedo dejar preparado de una sola vez para ahorrar tiempo en la semana.
+
+REGLAS
+- Usa primero lo que ya tengo, empezando por lo que se echa a perder antes.
+- Repite ingredientes entre platos para comprar menos y no tirar comida.
+- Platos simples, con ingredientes que se consiguen en un supermercado común.
+- Si hay alergias, avísame qué productos envasados de la lista pueden contener ese alimento (pan, pasta, salsas) para que revise la etiqueta.
+- No guardes comida cocida en el refrigerador más de 3 días. Lo que sea para después, congelado o cocinado ese día.
+- Antes de entregar, revisa que ningún plato tenga algo de mi lista de alergias y que cada ingrediente esté en mi casa o en la lista de compras.
+- Háblame siempre de tú (tú tienes, tú puedes, agrega, cocina), en español neutro, con frases cortas y sin palabras técnicas. Aunque yo escriba con palabras de mi país, tú no las uses.
+
+Empieza ahora pidiéndome los datos.</div>
+          <div class="pb-fade" id="pb1-fade"></div>
+          <div class="pb-expand"><button onclick="toggleExpand('pb1')">Ver prompt completo ↓</button></div>
+        </div>
+        <h3>Para seguir en el mismo chat</h3>
+        <ul><li>“Cambia la cena del miércoles por algo que se haga en 15 minutos y corrige la lista de compras.”</li><li>“Hazme el menú de la semana que viene sin repetir platos.”</li></ul>
+        <div class="when-strip"><svg width="18" height="18"><use href="#i-info"></use></svg><p>Si hay una alergia o una enfermedad, revisa tú también las etiquetas y sigue lo que te indicó tu médico.</p></div>
+      </div>
+    </div>
+
+    <div class="prompt-card" id="viajes">
+      <div class="pc-head">
+        <div class="pc-tag">Prompt 2 de 5</div>
+        <h2>Agente de viajes</h2>
+        <p class="pc-when">El itinerario día por día, con el presupuesto.</p>
+      </div>
+      <div class="pc-body">
+        <h3 style="margin-top:0">Cómo usarlo</h3>
+        <ol><li>Abre un chat nuevo en Claude y activa la búsqueda web si la ves apagada.</li><li>Pega el prompt y responde sus preguntas.</li><li>Antes de pagar, confirma precios y horarios en las páginas oficiales.</li></ol>
+        <div class="prompt-box" id="pb2">
+          <div class="pb-header"><span>Prompt — copia y pega en Claude</span>
+            <button class="copy-btn" data-target="pb2"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+          <div class="pb-content" id="pb2-content">Vas a ser mi agente de viajes. Tu trabajo es entregarme un itinerario día por día que entre en mi presupuesto.
+
+PRIMERO, pídeme estos datos en un solo mensaje, numerados, para que yo responda todo junto:
+1. A dónde quiero ir y desde qué ciudad salgo.
+2. Fechas o mes, y cuántos días.
+3. Cuánto quiero gastar en total, en qué moneda, y si eso incluye los pasajes.
+4. Quiénes viajamos (edades, si hay niños o alguien que camina poco).
+5. Qué nos gusta y qué no queremos hacer.
+Espera mi respuesta. Si falta algo, elige algo razonable y dime qué elegiste.
+
+DESPUÉS, entrégame:
+1. Un resumen de tres líneas: si el presupuesto alcanza y en qué zona conviene alojarse. Si no alcanza, dímelo de frente y dame dos maneras de ajustarlo.
+2. El itinerario día por día, con mañana, tarde y noche: qué hacer, cuánto tiempo lleva, cómo llegar y cuánto cuesta.
+3. Una tabla de presupuesto por categoría (pasajes, alojamiento, comida, transporte, paseos, imprevistos) con el total.
+4. Qué tengo que reservar con anticipación, en orden de urgencia.
+5. Un plan de reemplazo para un día de lluvia.
+
+REGLAS
+- Agrupa cada día por zona para no cruzar la ciudad de un lado a otro, y deja tiempo libre.
+- Si puedes buscar en internet, busca precios y horarios actuales y dame el enlace. Si no puedes, avísame al principio y marca cada precio como &quot;estimado&quot;.
+- No inventes nombres de hoteles, restaurantes ni horarios. Si no tienes certeza, dilo.
+- Sobre pasaporte, visa y vacunas, no me digas qué necesito de memoria: recuérdame revisarlo en la página oficial del país al que voy.
+- Antes de entregar, suma el presupuesto otra vez y comprueba que el total coincida.
+- Háblame siempre de tú (tú tienes, tú puedes, agrega, cocina), en español neutro, con frases cortas y sin palabras técnicas. Aunque yo escriba con palabras de mi país, tú no las uses.
+
+Empieza ahora pidiéndome los datos.</div>
+          <div class="pb-fade" id="pb2-fade"></div>
+          <div class="pb-expand"><button onclick="toggleExpand('pb2')">Ver prompt completo ↓</button></div>
+        </div>
+        <h3>Para seguir en el mismo chat</h3>
+        <ul><li>“El día 3 está muy cargado. Déjalo más tranquilo y pasa lo que sobre a otro día.”</li><li>“Baja el total un 20 por ciento y dime qué cambiaste.”</li></ul>
+        <div class="when-strip"><svg width="18" height="18"><use href="#i-info"></use></svg><p>Claude arma el plan, pero no reserva ni paga por ti. Los precios cambian: confírmalos antes de comprar.</p></div>
+      </div>
+    </div>
+
+    <div class="prompt-card" id="interiores">
+      <div class="pc-head">
+        <div class="pc-tag">Prompt 3 de 5</div>
+        <h2>Diseñadora de interiores</h2>
+        <p class="pc-when">Dónde va cada mueble, qué colores usar y qué comprar.</p>
+      </div>
+      <div class="pc-body">
+        <h3 style="margin-top:0">Cómo usarlo</h3>
+        <ol><li>Toma dos o tres fotos del espacio con luz de día, desde esquinas distintas.</li><li>Mide el largo y el ancho. Con eso las propuestas salen mucho mejor.</li><li>Abre un chat nuevo en Claude, adjunta las fotos, pega el prompt y envía todo junto.</li></ol>
+        <div class="prompt-box" id="pb3">
+          <div class="pb-header"><span>Prompt — copia y pega en Claude</span>
+            <button class="copy-btn" data-target="pb3"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+          <div class="pb-content" id="pb3-content">Vas a ser mi diseñadora de interiores. Te adjunto fotos de un espacio de mi casa. Tu trabajo es decirme cómo distribuir los muebles, qué colores usar y qué comprar.
+
+PRIMERO, mira las fotos y dime en pocas líneas qué ves: muebles, luz, puertas, ventanas y qué está funcionando mal. Si no hay ninguna foto, pídemela y espera.
+
+En ese mismo mensaje, pídeme estos datos, numerados, para que yo responda todo junto:
+1. Cuánto mide el espacio, de largo y de ancho, aunque sea aproximado.
+2. Para qué lo uso y quiénes lo usan (niños, mascotas, trabajo en casa).
+3. Qué se queda sí o sí y qué puede irse.
+4. Cuánto quiero gastar y en qué moneda.
+5. Qué estilo me gusta, con mis palabras, y si puedo pintar o perforar paredes.
+Espera mi respuesta. Si falta algo, elige algo razonable y dime qué elegiste.
+
+DESPUÉS, entrégame:
+1. La distribución: dónde va cada mueble y por qué. Dibuja un plano simple visto desde arriba, con puertas y ventanas.
+2. Los colores: tres o cuatro, dónde va cada uno (paredes, muebles grandes, detalles) y su código de color.
+3. La lista de compras en una tabla: qué comprar, medida máxima, precio estimado y prioridad.
+4. Qué puedo hacer hoy mismo sin gastar nada.
+
+REGLAS
+- Aprovecha primero lo que ya tengo. Que la compra sea lo último.
+- Deja unos 80 centímetros para caminar y no bloquees puertas ni ventanas.
+- Si una medida es calculada a ojo por la foto, dilo, y pídeme medir antes de comprar.
+- La suma de la lista no puede pasar mi presupuesto. Compruébalo antes de entregar.
+- Háblame siempre de tú (tú tienes, tú puedes, agrega, cocina), en español neutro, con frases cortas y sin palabras técnicas. Aunque yo escriba con palabras de mi país, tú no las uses.
+
+Empieza ahora mirando las fotos.</div>
+          <div class="pb-fade" id="pb3-fade"></div>
+          <div class="pb-expand"><button onclick="toggleExpand('pb3')">Ver prompt completo ↓</button></div>
+        </div>
+        <h3>Para seguir en el mismo chat</h3>
+        <ul><li>“Dame otra distribución con el sofá contra la otra pared y dime cuál de las dos prefieres.”</li><li>“Solo puedo comprar tres cosas. ¿Cuáles cambian más el espacio?”</li></ul>
+        <div class="when-strip"><svg width="18" height="18"><use href="#i-info"></use></svg><p>Para mover paredes, electricidad o tuberías necesitas un profesional. Y mide antes de comprar.</p></div>
+      </div>
+    </div>
+
+    <div class="prompt-card" id="curriculum">
+      <div class="pc-head">
+        <div class="pc-tag">Prompt 4 de 5</div>
+        <h2>Armador de currículum</h2>
+        <p class="pc-when">Tu currículum adaptado a ese puesto, sin inventar nada.</p>
+      </div>
+      <div class="pc-body">
+        <h3 style="margin-top:0">Cómo usarlo</h3>
+        <ol><li>Ten a mano tu currículum en PDF o Word y el texto completo del aviso.</li><li>Abre un chat nuevo en Claude, adjunta el currículum, pega el prompt y, al final, pega el aviso.</li><li>Responde sus preguntas y lee el resultado completo antes de mandarlo.</li></ol>
+        <div class="prompt-box" id="pb4">
+          <div class="pb-header"><span>Prompt — copia y pega en Claude</span>
+            <button class="copy-btn" data-target="pb4"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+          <div class="pb-content" id="pb4-content">Vas a ser mi armador de currículum. Te paso mi currículum y el aviso de un trabajo. Tu trabajo es adaptarlo a ese puesto, sin inventar nada.
+
+PRIMERO, si falta el currículum o el aviso, pídemelo y espera. Cuando tengas los dos, muéstrame una tabla con lo que pide el aviso, dónde aparece en mi currículum y si lo cumplo: sí, en parte o no.
+
+Después hazme hasta 5 preguntas, numeradas y en un solo mensaje, solo sobre lo que pueda mejorar mi currículum para este puesto: resultados, números o experiencia que quizás tengo y no escribí. Espera mi respuesta.
+
+DESPUÉS, entrégame:
+1. El currículum completo, listo para usar, en un archivo de Word que yo pueda descargar. Si no puedes crear archivos, avísame y dámelo como texto ordenado para copiar.
+2. La lista de lo que cambiaste y por qué.
+3. Un mensaje corto para acompañar la postulación, de menos de 120 palabras.
+4. Tres preguntas que seguramente me hagan en la entrevista, sobre los puntos donde mi perfil está más débil.
+
+REGLAS
+- No inventes experiencia, estudios, fechas, números ni idiomas. Si me falta algo que piden, dímelo.
+- Usa las palabras del aviso solo cuando sean verdad en mi caso.
+- Pon primero lo más importante para este puesto. Una página, o dos si tengo más de diez años de experiencia.
+- Empieza cada logro con un verbo y di el resultado cuando yo te lo haya dado.
+- Formato simple, en una columna, sin gráficos ni tablas, para que lo lean bien los sistemas de selección.
+- No agregues edad, estado civil, foto ni número de documento.
+- Escribe el currículum en el idioma del aviso.
+- Háblame siempre de tú (tú tienes, tú puedes, agrega, cocina), en español neutro, con frases cortas y sin palabras técnicas. Aunque yo escriba con palabras de mi país, tú no las uses.
+
+AVISO DEL TRABAJO (lo pego aquí abajo):</div>
+          <div class="pb-fade" id="pb4-fade"></div>
+          <div class="pb-expand"><button onclick="toggleExpand('pb4')">Ver prompt completo ↓</button></div>
+        </div>
+        <h3>Para seguir en el mismo chat</h3>
+        <ul><li>“Este es otro aviso. Haz una versión nueva a partir de mi currículum original.”</li><li>“Hazme la entrevista: una pregunta por vez y dime cómo mejorar cada respuesta.”</li></ul>
+        <div class="when-strip"><svg width="18" height="18"><use href="#i-info"></use></svg><p>Borra tu dirección y tu número de documento antes de subirlo. Para este trabajo no hacen falta.</p></div>
+      </div>
+    </div>
+
+    <div class="prompt-card" id="finanzas">
+      <div class="pc-head">
+        <div class="pc-tag">Prompt 5 de 5</div>
+        <h2>Asesor de finanzas</h2>
+        <p class="pc-when">Tu presupuesto del mes en una hoja de cálculo.</p>
+      </div>
+      <div class="pc-body">
+        <h3 style="margin-top:0">Cómo usarlo</h3>
+        <ol><li>Junta tus ingresos y gastos del último mes. Con montos aproximados alcanza.</li><li>Abre un chat nuevo en Claude, pega el prompt y responde sus preguntas.</li><li>Descarga la hoja de cálculo y anota tus gastos reales una vez por semana.</li></ol>
+        <div class="prompt-box" id="pb5">
+          <div class="pb-header"><span>Prompt — copia y pega en Claude</span>
+            <button class="copy-btn" data-target="pb5"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+          <div class="pb-content" id="pb5-content">Vas a ser mi asesor de finanzas personales. Tu trabajo es entregarme mi presupuesto del mes en una hoja de cálculo lista para usar.
+
+PRIMERO, pídeme estos datos en un solo mensaje, numerados, para que yo responda todo junto:
+1. Cuánto dinero entra por mes, en qué moneda y si es fijo o variable.
+2. Mis gastos fijos: vivienda, servicios, escuela, seguros, suscripciones.
+3. Mis gastos que cambian: comida, transporte, salidas, ropa, otros.
+4. Mis deudas: cuánto debo, cuánto pago por mes y qué interés tienen.
+5. Qué quiero lograr: ahorrar, salir de deudas o llegar a fin de mes.
+Dime que use montos aproximados y que NO escriba números de cuenta, de tarjeta ni claves.
+Espera mi respuesta. Si falta un monto, no lo inventes: déjalo en blanco, marcado como &quot;falta completar&quot;.
+
+DESPUÉS, entrégame:
+1. Un resumen de tres líneas: cuánto entra, cuánto sale y cuánto queda.
+2. Un archivo de Excel con tres hojas: &quot;Presupuesto&quot; (categoría, monto planeado, monto real y diferencia), &quot;Gastos&quot; (fecha, detalle, categoría y monto) y &quot;Resumen&quot;. Con fórmulas, para que el monto real se sume solo con lo que anoto en &quot;Gastos&quot;. No digas que el archivo está listo si no lo creaste de verdad y no me dejaste el enlace para descargarlo. Si no puedes crear archivos, avísame y dame las tablas para copiar en una hoja de cálculo, con las fórmulas escritas.
+3. Los tres gastos donde más puedo ahorrar, con el monto por mes.
+4. Un plan simple para los próximos tres meses según lo que quiero lograr.
+
+REGLAS
+- Si gasto más de lo que gano, dímelo con claridad y sin regañarme, y muéstrame qué ajustar primero.
+- Si mi ingreso es variable, arma el presupuesto con el mes más bajo.
+- Comprueba todas las sumas antes de entregar.
+- No me recomiendes inversiones, créditos ni productos financieros.
+- Háblame siempre de tú (tú tienes, tú puedes, agrega, cocina), en español neutro, con frases cortas y sin palabras técnicas. Aunque yo escriba con palabras de mi país, tú no las uses.
+
+Empieza ahora pidiéndome los datos.</div>
+          <div class="pb-fade" id="pb5-fade"></div>
+          <div class="pb-expand"><button onclick="toggleExpand('pb5')">Ver prompt completo ↓</button></div>
+        </div>
+        <h3>Para seguir en el mismo chat</h3>
+        <ul><li>“Agrega a la hoja un fondo para imprevistos y dime cuánto puedo separar por mes.”</li><li>“Estos fueron mis gastos reales del mes. Compáralos con el presupuesto y dime qué ajustar.”</li></ul>
+        <div class="when-strip"><svg width="18" height="18"><use href="#i-info"></use></svg><p>Te ordena los números, pero no reemplaza a un contador ni a un asesor financiero para impuestos o inversiones.</p></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:clamp(40px,5vw,64px)">
+      <a href="recursos.html" class="btn ghost">← Ver más recursos</a>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<div class="copy-toast" id="copyToast">¡Copiado!</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1.2rem">
+          <svg class="mark" style="color:#fff;width:46px;height:46px"><use href="#mark"></use></svg>
+          <span class="wordmark">RENACER<small style="color:var(--lavender)">EN DIGITAL</small></span>
+        </a>
+        <p style="font-size:.92rem;max-width:34ch">Inteligencia aplicada a negocios que crecen.</p>
+      </div>
+      <div><h5>Navegación</h5><ul><li><a href="/#fer">Quién soy</a></li><li><a href="recursos.html">Recursos</a></li></ul></div>
+      <div><h5>Trabaja conmigo</h5><ul><li><a href="/inside/">INSIDE — Para empresas</a></li><li><a href="https://www.ferkaspin.com/construye-tu-app" target="_blank" rel="noopener">Construye tu App</a></li></ul></div>
+      <div><h5>Recibe ideas</h5><form class="news" onsubmit="return false"><input type="email" placeholder="Tu email"><button type="submit">Sumarme</button></form></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Renacer en Digital · Fer Kaspin.</span></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const toggle=document.getElementById('navToggle'),navlinks=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+
+const toast=document.getElementById('copyToast');
+let timer;
+
+// Copiar prompts
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const target=btn.dataset.target;
+    const content=document.getElementById(target+'-content');
+    navigator.clipboard.writeText(content.textContent.trim()).then(()=>{
+      toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1800);
+    });
+  });
+});
+
+// Expandir prompt
+function toggleExpand(id){
+  const box=document.getElementById(id);
+  const content=document.getElementById(id+'-content');
+  const fade=document.getElementById(id+'-fade');
+  const btn=box.querySelector('.pb-expand button');
+  const expanded=content.classList.toggle('expanded');
+  if(fade) fade.style.opacity=expanded?'0':'1';
+  btn.textContent=expanded?'Cerrar ↑':'Ver prompt completo ↓';
+}
+</script>
+</body>
+</html>
