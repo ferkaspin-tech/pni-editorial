@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu resumen del 2026 con IA — Renacer en Digital</title>
+<meta name="description" content="Un prompt listo para copiar: el resumen de tu 2026 con un plan de 90 días para 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.art-wrap{max-width:740px;margin-inline:auto;padding-block:clamp(48px,6vw,80px)}
+.breadcrumb{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);margin-bottom:2rem;flex-wrap:wrap}
+.breadcrumb a{color:var(--teal);text-decoration:none}.breadcrumb a:hover{text-decoration:underline}
+.breadcrumb .sep{color:var(--line)}
+.chip-row{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{display:inline-flex;align-items:center;gap:.45em;background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:.45em 1em;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+
+/* problema */
+.problem-block{background:var(--navy);color:#dfe3e8;border-radius:18px;padding:clamp(24px,3vw,36px);margin:clamp(32px,4vw,48px) 0}
+.problem-block h3{color:#fff;font-size:1.3rem;margin-bottom:.7rem}
+.problem-block p{color:#b9c1ca;font-size:.95rem;line-height:1.65;margin:0}
+.problem-block strong{color:#fff}
+
+/* tarjetas de prompt */
+.prompt-card{border:1.5px solid var(--line);border-radius:20px;overflow:hidden;margin:clamp(32px,4vw,48px) 0}
+.pc-head{padding:1.6rem 1.8rem 1.2rem;border-bottom:1px solid var(--line);background:var(--mist)}
+.pc-head .pc-tag{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.pc-head h2{font-size:1.3rem;margin:0 0 .4rem}
+.pc-head .pc-when{font-size:.9rem;color:var(--muted);line-height:1.55}
+.pc-body{padding:1.4rem 1.8rem}
+.pc-body p{font-size:.95rem;color:var(--muted);line-height:1.65;margin:0 0 1rem}
+
+/* bloque de prompt copiable */
+.prompt-box{background:#fff;border:1.5px solid var(--line);border-radius:14px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.prompt-box:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+.pb-header{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.1rem;background:var(--mist);border-bottom:1px solid var(--line)}
+.pb-header span{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pb-header .copy-btn{display:inline-flex;align-items:center;gap:.4em;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:none;border:none;cursor:pointer;padding:.3em .6em;border-radius:6px;transition:background .2s}
+.pb-header .copy-btn:hover{background:var(--teal-tint)}
+.pb-content{padding:1.1rem 1.2rem;font-size:.88rem;color:var(--ink-soft);line-height:1.7;font-family:'Courier New',monospace;white-space:pre-wrap;max-height:260px;overflow:hidden;position:relative}
+.pb-content.expanded{max-height:none}
+.pb-fade{position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,#fff);pointer-events:none;transition:opacity .2s}
+.prompt-box.expanded .pb-fade{opacity:0}
+.pb-expand{display:flex;justify-content:center;padding:.7rem;border-top:1px solid var(--line);background:var(--mist)}
+.pb-expand button{font-family:var(--sans);font-size:.78rem;font-weight:700;color:var(--teal);background:none;border:none;cursor:pointer;letter-spacing:.04em}
+
+/* cuándo usarlo */
+.when-strip{display:flex;gap:1rem;align-items:flex-start;background:var(--lav-tint);border-radius:12px;padding:1rem 1.2rem;margin:.8rem 0}
+.when-strip svg{color:var(--teal);flex:none;margin-top:.1rem}
+.when-strip p{font-size:.9rem;color:var(--navy);margin:0;line-height:1.55;font-weight:500}
+
+.copy-toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font-size:.8rem;padding:.6em 1.4em;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:200}
+.copy-toast.show{opacity:1}
+.attribution{background:var(--mist);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.5rem;margin:clamp(32px,4vw,48px) 0;font-size:.88rem;color:var(--muted);line-height:1.6}
+.attribution a{color:var(--teal)}
+.pc-body h3{font-size:1.05rem;margin:1.5rem 0 .5rem}.pc-body ol,.pc-body ul{margin:0 0 1.2rem;padding-left:1.3rem;color:var(--muted);font-size:.95rem;line-height:1.65}.pc-body li{margin:.3rem 0}
+.jump{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}.jump a{border:1.5px solid var(--line);border-radius:999px;padding:.6em 1.1em;font-size:.85rem;font-weight:600;color:var(--teal);text-decoration:none;background:#fff}.jump a:hover{border-color:var(--teal)}
+.prompt-card{scroll-margin-top:100px}.pb-header .copy-btn{min-height:40px}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','230704174608041');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=230704174608041&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 100 100">
+      <circle cx="50" cy="46" r="34" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5"/>
+      <g stroke="currentColor" stroke-width="1.6" fill="none" opacity=".9"><path d="M14 46 H30"/><path d="M18 38 H30"/><path d="M18 54 H30"/></g>
+      <circle cx="13" cy="46" r="2.6" fill="currentColor"/><circle cx="17" cy="38" r="2.2" fill="currentColor"/><circle cx="17" cy="54" r="2.2" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.6" fill="none"><path d="M70 26 l8 -8"/><path d="M74 34 h10"/></g>
+      <circle cx="80" cy="16" r="2.6" fill="currentColor"/><circle cx="86" cy="34" r="2.2" fill="currentColor"/>
+      <text x="50" y="64" font-family="Playfair Display, serif" font-weight="600" font-size="48" text-anchor="middle" fill="currentColor">R</text>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html">
+      <svg class="mark" style="color:var(--navy)"><use href="#mark"></use></svg>
+      <span class="wordmark">RENACER<small>EN DIGITAL</small></span>
+    </a>
+    <nav class="nav-links" id="navlinks">
+      <a href="/#fer">Quién soy</a>
+      <a href="/inside/">INSIDE</a>
+      <a href="https://www.ferkaspin.com/construye-tu-app" target="_blank" rel="noopener">Construye tu App</a>
+      <a href="recursos.html" style="color:var(--teal)">Recursos</a>
+      <a href="https://www.youtube.com/@fernandakaspin" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://wa.me/50764147770?text=Hola%20Fer%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratis.%0AEmpresa%3A%20%0APersonas%20en%20el%20equipo%3A%20%0AQu%C3%A9%20se%20traba%3A%20" target="_blank" rel="noopener" class="btn navy">Diagnóstico gratis ↗</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section style="padding-block:clamp(56px,7vw,88px) clamp(36px,4vw,52px);position:relative;overflow:hidden">
+  <span class="blob l" style="top:-140px;right:-80px;opacity:.5"></span>
+  <div class="wrap">
+    <div class="art-wrap" style="padding:0">
+      <div class="breadcrumb">
+        <a href="recursos.html">Recursos</a>
+        <span class="sep">›</span>
+        <span>Prompts · Principiante</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip">Prompts</span>
+        <span class="chip">Principiante</span>
+        <span class="chip">Fin de año</span>
+      </div>
+      <h1 class="display">Tu resumen del <em>2026</em>.</h1>
+      <p style="color:var(--muted);font-size:1.05rem;line-height:1.65;max-width:56ch;margin-top:.8rem">Antes de escribir tus metas para 2027, mira lo que de verdad pasó este año. Copia el prompt, pégalo en Claude o ChatGPT y completa los dos datos entre corchetes. La IA te guía paso a paso hasta tu plan de 90 días.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="art-wrap" style="padding-top:0">
+
+    <div class="prompt-box" id="pb1" style="cursor:default;margin-bottom:1.4rem">
+      <div class="pb-header"><span>Copia y pega</span>
+        <button class="copy-btn" data-target="pb1"><svg width="13" height="13"><use href="#i-arrow"></use></svg>Copiar</button></div>
+      <div class="pb-content" id="pb1-content">Actúa como mi analista de fin de año. Vamos a revisar mi 2026 con evidencia y a planear mi 2027. Hoy es [fecha]. Mi negocio es [a qué te dedicas].
+
+Trabaja por etapas, en orden. Al terminar cada una, detente y espera mi respuesta.
+
+REGLAS PARA TODO EL CHAT
+- Solo lee. No envíes, borres, crees ni cambies nada en mis cuentas.
+- No inventes ni completes huecos. Marca con (?) lo dudoso y di de dónde sale cada número.
+- De otras personas, usa solo el nombre de pila o el del negocio. No muestres teléfonos, direcciones ni datos de salud, familia o dinero.
+- Deja fuera mis eventos personales, salvo que yo los mencione.
+
+ETAPA 1: QUÉ PUEDES VER
+Dime qué herramientas tienes conectadas (calendario, correo, ventas, redes, email marketing) y qué puedes sacar de cada una. Si no ves mi calendario ni mi correo, pídeme que te cuente mi año mes por mes y trabaja con eso.
+Pregúntame:
+1. ¿Incluyo el dinero? (sí / sí, pero sin mostrarlo en la página final / no)
+2. ¿Incluyo redes sociales? ¿Cuáles?
+
+ETAPA 2: DE ENERO A JUNIO
+Revisa mi calendario mes por mes y clasifica cada evento: lo organicé yo, fui invitada, asistí, reunión con cliente o viaje. Cuenta aparte lo que se repite cada semana e ignora duplicados y recordatorios.
+Busca en mi correo agradecimientos, testimonios, invitaciones que acepté, viajes y lanzamientos. Ignora boletines y publicidad.
+Resume cada mes en 2 a 4 líneas y avísame si algo no cargó.
+
+ETAPA 3: DE JULIO A HOY
+Haz lo mismo con el resto del año. Después reúne mis números, según lo que respondí en la etapa 1: ventas, mejor mes, crecimiento de mi lista y de mis redes, y publicación con más alcance. Si no puedes ver un dato, pídemelo.
+
+ETAPA 4: LAS PRUEBAS DE MI AÑO
+Muéstrame:
+- Línea de tiempo mes por mes.
+- Cuántas reuniones, talleres, eventos y lanzamientos hice.
+- Mis números, con su fuente.
+- Viajes, charlas y colaboraciones.
+- Mis 5 mejores momentos, con fecha.
+- 3 frases lindas que me escribieron, textuales.
+- Mi mes más cargado y el más tranquilo.
+- Qué me dio dinero y qué me quitó tiempo sin dar resultados.
+- 3 patrones que quizás no noté, buenos o malos.
+Pregúntame qué falta o qué está mal, y corrígelo.
+
+ETAPA 5: LO QUE NO ESTÁ EN MI CALENDARIO
+Hazme estas preguntas de a una. Si digo "paso", sigue con la próxima.
+1. ¿Qué hiciste por primera vez este año?
+2. ¿Qué se vendió mejor de lo que esperabas?
+3. ¿Qué persona cambió algo en tu año?
+4. ¿Qué fue lo más difícil que nadie vio?
+5. ¿Qué no salió como querías?
+6. ¿Qué error repetiste?
+7. ¿Qué momento fuera del trabajo quieres recordar?
+
+ETAPA 6: MI RESUMEN 2026
+Pregúntame qué estilo visual quiero. Crea una sola página con mi año: título, mejores números, momentos clave, primeras veces, lo que aprendí y una frase de cierre con mis propias palabras.
+Después crea 4 historias verticales de 1080x1920: portada, números, mejor momento y "2027: cargando". Letra grande, sin montos de dinero ni nombres de clientes. Si no puedes crear imágenes, dame el texto de cada una.
+
+ETAPA 7: MI 2027
+Pregúntame, de a una:
+1. ¿Qué quieres lograr?
+2. ¿Cuántas horas reales tienes por semana?
+3. ¿Qué no quieres repetir?
+Compara mis metas con lo que pasó en 2026 y dime con honestidad cuáles no son realistas.
+Luego dame:
+- 3 prioridades, cada una con el dato de 2026 que la justifica.
+- Qué seguir haciendo, qué cambiar y qué dejar.
+- Un plan de 90 días con una acción principal por semana.
+- Un número para medir cada prioridad.
+- Lo primero que debo hacer esta semana.
+
+Empieza ahora por la etapa 1.</div>
+      <div class="pb-fade" id="pb1-fade" style="bottom:52px"></div>
+      <div class="pb-expand"><button onclick="toggleExpand('pb1')">Ver prompt completo ↓</button></div>
+    </div>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 clamp(32px,4vw,48px)">Idea inspirada en el kit gratuito <a href="https://www.wrightmode.com/wrapped" target="_blank" rel="noopener" style="color:var(--teal)">Wrapped, de Brooke Wright</a>.</p>
+
+    <div style="text-align:center;margin-bottom:clamp(40px,5vw,64px)">
+      <a href="recursos.html" class="btn ghost">← Ver más recursos</a>
+    </div>
+
+  </div>
+</div>
+</main>
+
+<div class="copy-toast" id="copyToast">¡Copiado!</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:1.2rem">
+          <svg class="mark" style="color:#fff;width:46px;height:46px"><use href="#mark"></use></svg>
+          <span class="wordmark">RENACER<small style="color:var(--lavender)">EN DIGITAL</small></span>
+        </a>
+        <p style="font-size:.92rem;max-width:34ch">Inteligencia aplicada a negocios que crecen.</p>
+      </div>
+      <div><h5>Navegación</h5><ul><li><a href="/#fer">Quién soy</a></li><li><a href="recursos.html">Recursos</a></li></ul></div>
+      <div><h5>Trabaja conmigo</h5><ul><li><a href="/inside/">INSIDE — Para empresas</a></li><li><a href="https://www.ferkaspin.com/construye-tu-app" target="_blank" rel="noopener">Construye tu App</a></li></ul></div>
+      <div><h5>Recibe ideas</h5><form class="news" onsubmit="return false"><input type="email" placeholder="Tu email"><button type="submit">Sumarme</button></form></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Renacer en Digital · Fer Kaspin.</span></div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+const toggle=document.getElementById('navToggle'),navlinks=document.getElementById('navlinks');
+toggle.addEventListener('click',()=>navlinks.classList.toggle('open'));
+navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navlinks.classList.remove('open')));
+
+const toast=document.getElementById('copyToast');
+let timer;
+
+// Copiar prompts
+document.querySelectorAll('.copy-btn').forEach(btn=>{
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const target=btn.dataset.target;
+    const content=document.getElementById(target+'-content');
+    navigator.clipboard.writeText(content.textContent.trim()).then(()=>{
+      toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1800);
+    });
+  });
+});
+
+// Expandir prompt
+function toggleExpand(id){
+  const box=document.getElementById(id);
+  const content=document.getElementById(id+'-content');
+  const fade=document.getElementById(id+'-fade');
+  const btn=box.querySelector('.pb-expand button');
+  const expanded=content.classList.toggle('expanded');
+  if(fade) fade.style.opacity=expanded?'0':'1';
+  btn.textContent=expanded?'Cerrar ↑':'Ver prompt completo ↓';
+}
+</script>
+</body>
+</html>
